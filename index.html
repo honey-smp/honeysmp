@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7b900">
+<meta name="description" content="Honey SMP — Minecraft Survival Server. Build, trade, compete and become the richest player.">
+<title>Honey SMP | Minecraft Survival</title>
+<link rel="icon" href="honey-logo.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#ffc21a;--gold2:#ffdf67;--bg:#070604;--card:#100e09;--line:#302718;--muted:#8e887d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#3a2805 0,#0b0905 34%,#070604 72%);color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:32px 32px}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+nav{position:fixed;z-index:50;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(7,6,4,.76);border-bottom:1px solid rgba(255,194,26,.12);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.7px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ffe071,#e89900);display:grid;place-items:center;color:#4d2d00;box-shadow:0 0 24px rgba(255,194,26,.22)}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:25px;color:#a9a39a;font-size:13px;font-weight:700}
+.navlinks a:hover{color:var(--gold)}
+.nav-join{padding:10px 16px;border-radius:10px;background:var(--gold);color:#171006!important}
+.hero{min-height:850px;padding:150px 0 90px;position:relative;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:45px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(255,194,26,.27);background:rgba(255,194,26,.06);border-radius:99px;color:#ffd85e;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}
+.dot{width:7px;height:7px;border-radius:50%;background:#5bea71;box-shadow:0 0 12px #5bea71}
+h1{font-size:clamp(62px,9vw,120px);line-height:.84;letter-spacing:-6px;margin:24px 0 18px;color:var(--gold);text-shadow:0 6px 0 #855300,0 22px 40px #000}
+.hero h2{font-size:clamp(24px,3vw,38px);letter-spacing:-1.8px}
+.hero p{color:#9d978d;line-height:1.8;max-width:610px;margin:20px 0 28px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:14px 20px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#171006;box-shadow:0 12px 35px rgba(255,194,26,.17)}
+.dark{background:#15120c;border:1px solid #3a2f1e}
+.discord{background:#5865f2;color:white}
+.hero-logo{width:min(460px,90%);aspect-ratio:1;margin:auto;filter:drop-shadow(0 25px 45px rgba(0,0,0,.65));animation:float 5s ease-in-out infinite}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+@keyframes float{50%{transform:translateY(-10px) rotate(1deg)}}
+.section{padding:95px 0}
+.kicker{text-align:center;color:#d9a710;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.title{text-align:center;font-size:clamp(30px,4vw,46px);letter-spacing:-2.4px;margin:8px 0 12px}
+.subtitle{text-align:center;max-width:650px;margin:auto;color:var(--muted);line-height:1.7;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{padding:27px;border-radius:20px;background:linear-gradient(145deg,rgba(255,194,26,.08),rgba(255,255,255,.02));border:1px solid rgba(255,194,26,.12)}
+.card-icon{font-size:28px;margin-bottom:18px}.card h3{font-size:18px;margin-bottom:8px}.card p{color:#858078;font-size:13px;line-height:1.7}
+.ip-section{padding:35px 0 100px}
+.ip-card{padding:40px;border-radius:24px;background:linear-gradient(135deg,#181208,#0e0c08);border:1px solid #4a391b;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.ip-row{display:flex;gap:10px;max-width:720px;margin:25px auto 0}
+.ip{flex:1;padding:15px 17px;border-radius:11px;background:#080704;border:1px solid #2f271a;color:#ffd95c;font-family:monospace;text-align:center;font-size:14px}
+.store{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.product{position:relative;padding:30px;border-radius:21px;background:#0f0d09;border:1px solid #2c2519}
+.product.hot{border-color:#b78a15;box-shadow:0 0 35px rgba(255,194,26,.07)}
+.tag{position:absolute;top:16px;right:16px;background:var(--gold);color:#1a1100;font-size:9px;font-weight:900;padding:5px 8px;border-radius:7px}
+.product h3{font-size:21px}.price{font-size:34px;color:var(--gold);font-weight:900;margin:17px 0}.product ul{list-style:none;color:#8c867c;font-size:13px;line-height:2.15;margin-bottom:20px}.product li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:8px}
+.full{width:100%}
+.join{padding:70px 25px;text-align:center;border-radius:28px;background:radial-gradient(circle at 50% 0,rgba(255,194,26,.14),transparent 55%),#100e09;border:1px solid rgba(255,194,26,.18)}
+.join h2{font-size:clamp(31px,4vw,46px);letter-spacing:-2px;margin-bottom:12px}.join p{color:var(--muted);margin-bottom:25px;line-height:1.6}
+footer{padding:28px 0;border-top:1px solid #211c14;color:#625d55;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px}.foot strong{color:#a9a298}
+.toast{position:fixed;right:20px;bottom:20px;background:#1c170c;border:1px solid #6b5014;color:#ffe078;padding:12px 16px;border-radius:11px;font-size:12px;font-weight:800;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:100}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-logo{width:320px}.cards,.store{grid-template-columns:1fr}.navlinks{display:none}.ip-row{flex-direction:column}.foot{flex-direction:column;text-align:center}h1{letter-spacing:-4px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#home"><span class="brand-mark">🍯</span>HONEY<span>SMP</span></a>
+  <div class="navlinks">
+    <a href="#home">Home</a><a href="#features">Features</a><a href="#store">Store</a><a href="#join">Join</a>
+    <a class="nav-join" href="https://discord.gg/Kc3bUEU58J" target="_blank" rel="noopener">Discord</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill"><span class="dot"></span> Minecraft Survival Server</div>
+      <h1>HONEY</h1>
+      <h2>A NEW SMP EXPERIENCE</h2>
+      <p>Build your empire, make money, trade with players and fight your way to the top. Welcome to Honey SMP — your next Minecraft adventure.</p>
+      <div class="actions">
+        <a class="btn gold" href="#join">PLAY NOW</a>
+        <a class="btn discord" href="https://discord.gg/Kc3bUEU58J" target="_blank" rel="noopener">JOIN DISCORD</a>
+        <a class="btn dark" href="#store">VIEW STORE</a>
+      </div>
+    </div>
+    <div class="hero-logo"><img src="honey-logo.png" alt="Honey SMP logo"></div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="kicker">Why Honey SMP</div>
+    <h2 class="title">Everything you need to dominate.</h2>
+    <p class="subtitle">A competitive survival server built around progression, economy, community and fun.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🍯</div><h3>Player Economy</h3><p>Trade, sell, create shops and build your own fortune.</p></div>
+      <div class="card"><div class="card-icon">⚔️</div><h3>Competitive Survival</h3><p>Explore the world, protect your base and compete with other players.</p></div>
+      <div class="card"><div class="card-icon">👑</div><h3>Climb the Top</h3><p>Become the richest player and make your name known across the server.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ip-section" id="join">
+  <div class="container">
+    <div class="ip-card">
+      <div class="kicker">Server Address</div>
+      <h2 class="title">Ready to join Honey?</h2>
+      <p class="subtitle">Open Minecraft, add the server and start playing.</p>
+      <div class="ip-row">
+        <div class="ip" id="ip">Honey-SMP.aternos.me</div>
+        <button class="btn gold" onclick="copyIP()">COPY IP</button>
+      </div>
+      <p style="text-align:center;color:#625d55;font-size:11px;margin-top:14px">Java Edition • Honey-SMP.aternos.me</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="store">
+  <div class="container">
+    <div class="kicker">Official Store</div>
+    <h2 class="title">Support Honey SMP.</h2>
+    <p class="subtitle">Choose a rank and unlock extra perks. Purchases are handled through our Discord.</p>
+    <div class="store">
+      <div class="product"><h3>VIP</h3><div class="price">$4.99</div><ul><li>VIP rank</li><li>VIP prefix</li><li>Extra perks</li></ul><a class="btn gold full" href="https://discord.gg/Kc3bUEU58J" target="_blank">PURCHASE</a></div>
+      <div class="product hot"><div class="tag">POPULAR</div><h3>PREMIUM</h3><div class="price">$9.99</div><ul><li>Premium rank</li><li>Exclusive prefix</li><li>More perks</li></ul><a class="btn gold full" href="https://discord.gg/Kc3bUEU58J" target="_blank">PURCHASE</a></div>
+      <div class="product"><h3>ROYAL</h3><div class="price">$19.99</div><ul><li>Royal rank</li><li>Exclusive perks</li><li>Priority features</li></ul><a class="btn gold full" href="https://discord.gg/Kc3bUEU58J" target="_blank">PURCHASE</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:15px">
+  <div class="container">
+    <div class="join">
+      <div class="kicker">Community</div>
+      <h2>Join the Honey SMP Discord.</h2>
+      <p>Get announcements, giveaways, support, events and chat with the community.</p>
+      <a class="btn discord" href="https://discord.gg/Kc3bUEU58J" target="_blank" rel="noopener">JOIN DISCORD</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot"><div>© 2026 <strong>Honey SMP</strong>. All rights reserved.</div><div>Not affiliated with Mojang or Microsoft.</div></div>
+</footer>
+<div class="toast" id="toast">Server IP copied!</div>
+<script>
+function copyIP(){
+  navigator.clipboard.writeText("Honey-SMP.aternos.me").then(()=>{
+    const t=document.getElementById("toast");t.classList.add("show");
+    setTimeout(()=>t.classList.remove("show"),1800);
+  });
+}
+</script>
+</body>
+</html>
